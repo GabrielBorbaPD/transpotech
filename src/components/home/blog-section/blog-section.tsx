@@ -4,6 +4,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import { TextLink } from "@/components/ui/text-link";
 import type { Article } from "@/data/articles";
 import { ROUTES } from "@/lib/routes";
+import { imageObjectPosition } from "@/sanity/image";
 import type { SectionContent } from "@/sanity/content/fields";
 import type { homePage } from "@/sanity/content/pages/home";
 
@@ -59,6 +60,8 @@ export function BlogSection({
             src={featured.image}
             alt={featured.title}
             fill
+            quality={90}
+            style={{ objectPosition: imageObjectPosition(featured.imageFocus) }}
             sizes="(min-width: 1024px) 55vw, 100vw"
             className="object-cover transition-transform duration-500 ease-out group-hover/card:scale-105"
           />
@@ -108,6 +111,8 @@ export function BlogSection({
                   src={article.image}
                   alt={article.title}
                   fill
+                  quality={90}
+                  style={{ objectPosition: imageObjectPosition(article.imageFocus) }}
                   sizes="220px"
                   className="object-cover transition-transform duration-500 ease-out group-hover/card:scale-105"
                 />

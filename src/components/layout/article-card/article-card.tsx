@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { imageObjectPosition } from "@/sanity/image";
 import { IntentLink } from "@/components/ui/intent-link";
 import type { Article } from "@/data/articles";
 import { ROUTES } from "@/lib/routes";
@@ -14,11 +15,13 @@ export function ArticleCard({ article }: { article: Article }) {
           quadro do GSAP abria e cancelava uma transição CSS. */}
       <article className="flex h-full flex-col rounded-xl bg-white p-2 transition-[scale,box-shadow] duration-300 group-hover/card:scale-[1.02] group-hover/card:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.18)]">
         {/* Imagem com pequena borda do card ao redor (padding do article + cantos). */}
-        <div className="relative h-[196px] w-full overflow-hidden rounded-lg bg-neutral-100">
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-neutral-100">
           <Image
             src={article.image}
             alt={article.title}
             fill
+            quality={90}
+            style={{ objectPosition: imageObjectPosition(article.imageFocus) }}
             // Largura do card menos o p-2, nas grades de 1/2/3 colunas do
             // Portal (Section: px-5/px-6/px-16, max 1440px; gap 16–24px).
             sizes="(min-width: 1440px) 405px, (min-width: 1024px) calc(33.33vw - 75px), (min-width: 640px) calc(50vw - 48px), calc(100vw - 56px)"

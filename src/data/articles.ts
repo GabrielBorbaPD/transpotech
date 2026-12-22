@@ -28,6 +28,8 @@ export type Article = {
   readTime: string;
   author: string;
   image: StaticImageData;
+  /** Ponto de foco da capa definido no Studio (frações 0–1); ausente = centro. */
+  imageFocus?: { x: number; y: number } | null;
 };
 
 // Conteúdo do wireframe (placeholder — você ajusta depois). Imagens: blog/post1-4.

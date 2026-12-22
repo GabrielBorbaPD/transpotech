@@ -29,3 +29,15 @@ export const imageProjection = `{
 }`;
 
 export type CmsImage = StaticImageData & { alt?: string };
+
+/** Ponto de foco do Studio (hotspot), em frações de 0 a 1 da imagem. */
+export type ImageFocus = { x: number; y: number };
+
+/**
+ * object-position que mantém o ponto de foco visível quando a imagem é
+ * recortada pelo enquadramento (cover). Sem foco definido, fica o centro.
+ */
+export function imageObjectPosition(focus?: ImageFocus | null): string | undefined {
+  if (!focus) return undefined;
+  return `${Math.round(focus.x * 100)}% ${Math.round(focus.y * 100)}%`;
+}

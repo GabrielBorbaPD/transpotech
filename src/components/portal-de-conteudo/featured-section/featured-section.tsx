@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import type { Article } from "@/data/articles";
 import { ROUTES } from "@/lib/routes";
+import { imageObjectPosition } from "@/sanity/image";
 import type { SectionContent } from "@/sanity/content/fields";
 import type { portalConteudoPage } from "@/sanity/content/pages/portal-conteudo";
 
@@ -32,11 +33,13 @@ export function FeaturedSection({
       <article className="mt-5 grid grid-cols-1 items-stretch gap-4 overflow-hidden rounded-2xl bg-white p-3 transition-[scale,box-shadow] duration-300 hover:scale-[1.01] hover:z-10 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.18)] lg:grid-cols-2 lg:gap-8">
         {/* Imagem com pequena borda do card ao redor (padding do article + cantos).
             É o LCP da página: baixa já, com prioridade alta. */}
-        <div className="relative h-[248px] w-full overflow-hidden rounded-xl bg-neutral-100 lg:h-full lg:min-h-[404px]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-neutral-100 lg:self-start">
           <Image
             src={article.image}
             alt={article.title}
             fill
+            quality={90}
+            style={{ objectPosition: imageObjectPosition(article.imageFocus) }}
             loading="eager"
             fetchPriority="high"
             sizes="(min-width: 1440px) 628px, (min-width: 1024px) calc(50vw - 92px), calc(100vw - 64px)"

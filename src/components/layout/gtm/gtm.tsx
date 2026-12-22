@@ -8,8 +8,8 @@ import { useSyncExternalStore } from "react";
 const subscribe = () => () => {};
 const isTrackedHost = () => !window.location.hostname.endsWith(".vercel.app");
 
-// Snippet padrão do Google Tag Manager. O id vem de env.gtmId (padrão no código);
-// sem id, ou em preview da Vercel, não renderiza nada.
+// Snippet padrão do Google Tag Manager. O id vem de env.gtmId (só a variável de ambiente;
+// sem ela o GTM fica desligado); sem id, ou em preview da Vercel, não renderiza nada.
 export function GtmScript({ id }: { id: string }) {
   const tracked = useSyncExternalStore(subscribe, isTrackedHost, () => false);
   if (!id || !tracked) return null;

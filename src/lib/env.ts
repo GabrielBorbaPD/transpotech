@@ -17,8 +17,9 @@ export const env = envSchema.parse({
   apiUrl: process.env.NEXT_PUBLIC_API_URL ?? "",
   rdStationToken: process.env.NEXT_PUBLIC_RD_STATION_TOKEN ?? "",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
-  // ID público do container www.transpotech.com.br; a variável só sobrescreve.
-  gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-WH26KTQ",
+  // Sem fallback de propósito: o GTM só liga onde a variável está definida
+  // (produção final), para não misturar dados com os do site atual.
+  gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "",
 });
 
 // Segredo do servidor: sem NEXT_PUBLIC, o Next não o embute no client (lá vira

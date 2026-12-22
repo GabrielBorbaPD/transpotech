@@ -89,8 +89,10 @@ export const article = defineType({
     defineField({
       name: "image",
       title: "Imagem de capa",
-      description: "O texto alternativo usado no site é o título do artigo.",
+      description:
+        "O texto alternativo usado no site é o título do artigo. Marque o ponto de foco: o site mostra a capa em 16:9 e mantém esse ponto visível (o recorte do Studio não é aplicado).",
       type: "imageWithAlt",
+      options: { hotspot: true },
       validation: (r) => r.required(),
     }),
     defineField({

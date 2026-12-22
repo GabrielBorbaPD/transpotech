@@ -5,7 +5,7 @@ import {
   HOME_ARTICLE_IDS,
   HOME_ARTICLE_LIMIT,
 } from "@/components/home/blog-section/home-articles";
-import { imageProjection, type CmsImage } from "@/sanity/image";
+import { imageProjection, type CmsImage, type ImageFocus } from "@/sanity/image";
 import {
   articles as localArticles,
   type Article,
@@ -28,6 +28,7 @@ type CmsArticle = {
   readTime: number;
   author: string;
   image: CmsImage;
+  imageFocus: ImageFocus | null;
 };
 
 const MONTHS = [
@@ -71,7 +72,8 @@ const articleFields = `
   "dateISO": date,
   readTime,
   author,
-  "image": image${imageProjection}
+  "image": image${imageProjection},
+  "imageFocus": image.hotspot{ x, y }
 `;
 
 const articlesQuery = defineQuery(`*[_type == "article" && defined(slug.current)] | order(order asc) {

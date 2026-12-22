@@ -3,6 +3,8 @@ import { SANITY_IMAGE_QUERY } from "./src/sanity/image";
 import { sanityProjectId } from "./src/sanity/env";
 
 const nextConfig: NextConfig = {
+  // Servidor Node enxuto em .next/standalone, para a hospedagem (cPanel).
+  output: "standalone",
   experimental: {
     // CSS (Tailwind, ~20KB) vai em <style> no HTML em vez de <link>: tira a
     // espera pelos arquivos de CSS antes da primeira pintura. Troca: o CSS
@@ -12,6 +14,8 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF primeiro (20–30% menor que WebP); navegador sem suporte recebe WebP.
     formats: ["image/avif", "image/webp"],
+    // 75 (padrão) + 90 para as imagens do blog (já chegam do Sanity em q=90).
+    qualities: [75, 90],
     // Padrão do Next + 512 e 576: sem eles, imagens com `sizes` entre ~385 e 576px
     // efetivos (cards de 400–420px em desktop 1x, fotos de card de produto em
     // DPR ~1,75) pulavam para 640/750. Fica abaixo do menor deviceSize (640),
